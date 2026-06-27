@@ -1,0 +1,19 @@
+{
+  "manifest_version": 3,
+  "name": "YouTube Grid Customizer",
+  "version": "1.0.0",
+  "description": "Change YouTube grid columns",
+  "permissions": ["storage"],
+  "host_permissions": ["https://www.youtube.com/*"],
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.youtube.com/*"],
+      "css": ["hide.css"],
+      "js": ["content.js"],
+      "run_at": "document_start"
+    }
+  ]
+}
