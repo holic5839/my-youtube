@@ -1,7 +1,7 @@
 const select = document.getElementById("columns");
 
 chrome.storage.sync.get(["columns"], (result) => {
-  select.value = result.columns || "6";
+  select.value = result.columns || "4";
 });
 
 select.addEventListener("change", async () => {

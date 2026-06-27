@@ -17,7 +17,7 @@ function applyColumns(columns) {
 
 function loadSettings() {
   chrome.storage.sync.get(["columns"], (result) => {
-    applyColumns(result.columns || "6");
+    applyColumns(result.columns || "4");
   });
 }
 
