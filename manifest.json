@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
-  "name": "YouTube Grid Customizer",
+  "name": "YouTube UI Customizer",
   "version": "1.0.0",
-  "description": "Change YouTube grid columns",
+  "description": "Change YouTube UI",
   "permissions": ["storage"],
   "host_permissions": ["https://www.youtube.com/*"],
   "action": {
