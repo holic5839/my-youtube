@@ -12,7 +12,7 @@
     {
       "matches": ["https://www.youtube.com/*"],
       "css": ["hide.css"],
-      "js": ["content.js"],
+      "js": ["content.js", "playlist.js"],
       "run_at": "document_start"
     }
   ]
