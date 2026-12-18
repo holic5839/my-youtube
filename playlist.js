@@ -169,11 +169,17 @@ function handleGuideClick(e) {
   e.preventDefault();
   e.stopImmediatePropagation();
 
-  if (e.type === "click") {
-    writeOpenState(!accordionOpen);
-    applyOpenState();
-  }
+  // 유튜브가 같은 클릭을 합성 이벤트로 한 번 더 보내면 열렸다 바로 닫히므로,
+  // 실제 사용자 클릭만, 그리고 짧은 시간 안의 중복은 무시하고 토글한다
+  if (e.type !== "click" || !e.isTrusted) return;
+  const now = Date.now();
+  if (now - lastToggleAt < 300) return;
+  lastToggleAt = now;
+
+  writeOpenState(!accordionOpen);
+  applyOpenState();
 }
+let lastToggleAt = 0;
 
 // 유튜브가 pointer/mouse 단계에서 이동을 시작하지 않도록 그 단계도 막는다
 ["click", "pointerup", "mouseup"].forEach((type) => {
